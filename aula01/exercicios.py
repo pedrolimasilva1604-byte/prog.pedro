@@ -12,7 +12,7 @@ def soma_lista(lista):
 
 def conta_pares(lista):
     """Devolve quantos numeros da lista sao pares."""
-    pass
+    passwfwefwedffefwasferwe
 
 
 def maior_valor(lista):

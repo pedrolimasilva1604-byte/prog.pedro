@@ -8,30 +8,53 @@ Onde o enunciado pede lista nova, preserve a lista recebida.
 bubble_sort e selection_sort devolvem (lista_ordenada, comparacoes, trocas),
 o mesmo contrato da aula05.
 """
-
 # ---------- Bloco 1: ordenacao ----------
 
 def passagem_bubble(lista):
-    """Uma unica passagem completa da esquerda para a direita, trocando
-    vizinhos fora de ordem. Devolve uma copia; nao altera a entrada."""
-    pass
-
+    for fim in range(len(lista) - 1, 0, -1):
+        for j in range(fim):
+            if(lista[j] > lista[j + 1]):
+                lista[j], lista[j + 1] = lista[j + 1], lista[j]
+    return lista
 
 def bubble_sort(lista):
-    """Bubble sort crescente, parando quando uma passagem nao faz troca.
-    Devolve (lista_ordenada, comparacoes, trocas): conte toda comparacao
-    entre vizinhos e somente as trocas que acontecerem."""
-    pass
-
+    comparacoes = 0
+    trocas = 0
+    for fim in range(len(lista) - 1, 0, -1):
+        trocou = False                                """A IA falou que era melhor usar uma variavel de controle trocou"""
+        for j in range(fim):
+            comparacoes += 1
+            if(lista[j] > lista[j + 1]):
+                 lista[j], lista[j + 1] = lista[j + 1], lista[j]
+                 trocas += 1
+            trocou = True
+        
+        if not trocou:
+            break
+    return lista, comparacoes, trocas 
 
 def selection_sort(lista):
-    """Selection sort crescente. Devolve (lista_ordenada, comparacoes,
-    trocas): conte cada comparacao entre candidatos e as trocas reais
-    (nao conte a troca de um valor consigo mesmo)."""
-    pass
-
+    comparacoes = 0
+    trocas = 0
+    for i in range(len(lista)):
+        menor = i
+        for j in range(i + 1, len(lista)):
+            comparacoes += 1
+            if lista[j] < lista[menor]:
+                menor = j
+        if(menor != i):
+            lista[menor], lista[i] = lista[i], lista[menor]
+            trocas += 1 
+    return lista, comparacoes, trocas
 
 def insertion_sort(lista):
+    for i in range(1, len(lista)):
+        atual = lista[i]
+        j = j - 1
+        whilej >= 0 and lista[j] > lista[atual]:
+            lista[atual] = lista[j] 
+            lista[j] = lista[atual]
+
     """Insira cada proximo valor na posicao certa do trecho ja ordenado.
     Devolve uma copia; nao altera a entrada."""
     pass
@@ -42,27 +65,50 @@ def quicksort(lista):
     que o pivo. Devolve uma copia."""
     pass
 
-
 # ---------- Bloco 2: dois indices e janela ----------
 
 def eh_palindromo(texto):
-    """True se a sequencia for igual de tras para frente. Maiusculas e
-    espacos contam."""
-    pass
+    esquerda = 0
+    direita = len(texto) - 1
 
+    while esquerda <= direita:
+        if (texto[esquerda] != texto[direita]):
+            return False
+        direita -= 1
+        esquerda += 1
+    return True
 
 def par_que_soma(lista, alvo):
-    """Lista JA ORDENADA. Dois indices distintos cuja soma e alvo, ou
-    (-1, -1). Use dois indices, sem laco dentro de laco."""
-    pass
+    soma = 0
+    i = 0
+    j = len(lista) - 1
+    while i < j:
+        soma = lista[i] + lista[j]
+        if soma > alvo:
+            j -= 1
+        elif soma < alvo:
+            i += 1
+        else:
+            return (lista[i], lista[j])
 
+    return (-1, -1)
 
 def remove_repetidos_ordenada(lista):
-    """Lista JA ORDENADA. Copia com uma ocorrencia de cada valor."""
-    pass
+    lista_nova = []
+    for valor in range(len(lista) - 1):
 
+        if lista[valor] != lista[valor + 1]:
+            lista_nova.append(lista[valor])
+
+    lista_nova.append(lista[-1])        
+    return lista_nova
 
 def soma_maxima_janela(lista, k):
+    soma = 0
+    for i in range(k):
+        
+        
+
     """Maior soma de um trecho consecutivo de tamanho k (1 <= k <= n).
     Atualize a janela sem somar tudo de novo."""
     pass
