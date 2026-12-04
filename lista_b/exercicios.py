@@ -15,6 +15,7 @@ def passagem_bubble(lista):
         for j in range(fim):
             if(lista[j] > lista[j + 1]):
                 lista[j], lista[j + 1] = lista[j + 1], lista[j]
+
     return lista
 
 def bubble_sort(lista):
@@ -45,25 +46,39 @@ def selection_sort(lista):
         if(menor != i):
             lista[menor], lista[i] = lista[i], lista[menor]
             trocas += 1 
+
     return lista, comparacoes, trocas
+
 
 def insertion_sort(lista):
     for i in range(1, len(lista)):
         atual = lista[i]
-        j = j - 1
-        whilej >= 0 and lista[j] > lista[atual]:
-            lista[atual] = lista[j] 
-            lista[j] = lista[atual]
+        j = i - 1
+        while j >= 0 and lista[j] > atual:
+            lista[j + 1] = lista[j]
+            j = j - 1
 
-    """Insira cada proximo valor na posicao certa do trecho ja ordenado.
-    Devolve uma copia; nao altera a entrada."""
-    pass
+        lista[j + 1] = atual
+
+    return lista
 
 
 def quicksort(lista):
-    """(Desafio) Quicksort recursivo, separando menores, iguais e maiores
-    que o pivo. Devolve uma copia."""
-    pass
+    if len(lista) <= 1:
+        return lista.copy()
+    pivo = lista[len(lista) // 2]
+    menores = []
+    iguais = []
+    maiores = []
+    for valor in lista:
+        if valor < pivo:
+            menores.append(valor)
+        elif valor == pivo:
+            iguais.append(valor)
+        else:
+            maiores.append(valor)
+
+    return quicksort(menores) + iguais + quicksort(maiores)
 
 # ---------- Bloco 2: dois indices e janela ----------
 
@@ -96,43 +111,65 @@ def par_que_soma(lista, alvo):
 def remove_repetidos_ordenada(lista):
     lista_nova = []
     for valor in range(len(lista) - 1):
-
         if lista[valor] != lista[valor + 1]:
             lista_nova.append(lista[valor])
-
     lista_nova.append(lista[-1])        
     return lista_nova
+
 
 def soma_maxima_janela(lista, k):
     soma = 0
     for i in range(k):
-        
-        
+        soma = soma + lista[i]
+    maior = soma
+    for fim in range(k, len(lista)):
+        soma = soma + lista[fim] - lista[fim - k]
+        if soma > maior:
+            maior = soma
 
-    """Maior soma de um trecho consecutivo de tamanho k (1 <= k <= n).
-    Atualize a janela sem somar tudo de novo."""
-    pass
+    return maior
 
 
 def conta_janelas_acima(lista, k, limite):
-    """(Desafio) Quantas janelas consecutivas de tamanho k tem soma
-    ESTRITAMENTE maior que limite. Atualize a soma em tempo constante."""
-    pass
+    soma = 0
+    for i in range(k):
+        soma = soma + lista[i]
+    quantidade = 0
+    if soma > limite:
+        quantidade = quantidade + 1
+    for fim in range(k, len(lista)):
+        soma = soma + lista[fim] - lista[fim - k]
+        if soma > limite:
+            quantidade = quantidade + 1
 
+    return quantidade
 
-# ---------- Bloco 3: contagem por chave ----------
 
 def conta_frequencias(lista):
-    """Dicionario com a frequencia de cada valor."""
-    pass
+    frequencias = {}
+    for valor in lista:
+        if valor in frequencias:
+            frequencias[valor] = frequencias[valor] + 1
+        else:
+            frequencias[valor] = 1
+
+    return frequencias
 
 
 def mais_frequente(lista):
-    """Valor mais frequente; em empate, o que apareceu primeiro.
-    Lista nao vazia."""
-    pass
+    frequencias = conta_frequencias(lista)
+    melhor = lista[0]
+    for valor in lista:
+        if frequencias[valor] > frequencias[melhor]:
+            melhor = valor
+
+    return melhor
 
 
 def primeiro_unico(lista):
-    """Primeiro valor que aparece uma unica vez, ou None. Use dicionario."""
-    pass
+    frequencias = conta_frequencias(lista)
+    for valor in lista:
+        if frequencias[valor] == 1:
+            return valor
+
+    return None
